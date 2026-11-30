@@ -1,2 +1,2 @@
-# cb-daily-needs-store
+# index.html
 C &amp; B Daily Needs Store Website
