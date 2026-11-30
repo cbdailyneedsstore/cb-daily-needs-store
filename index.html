@@ -85,7 +85,7 @@ document.getElementById('orderform').addEventListener('submit', async e => {
     orders.unshift(order);
     localStorage.setItem('cb_orders', JSON.stringify(orders));
 
-    alert('Your order has been submitted! Please wait for store confirmation.');
+    showSuccessMessage('Your order has been submitted! Please wait for store confirmation.');
 
     catalog.forEach(p => cart[p.id] = 0);
     document.getElementById('orderform').reset();
