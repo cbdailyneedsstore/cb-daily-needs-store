@@ -17,6 +17,11 @@ html{scroll-behavior:smooth}body{line-height:1.45}button,input,textarea{font:inh
 <section id="shop" class="section active"><div class="layout"><div><h2>🛍️ Choose your items</h2><input id="productSearch" class="searchbar" type="search" placeholder="Search products..." aria-label="Search products"><div id="products" class="products"></div></div>
 <div class="panel" id="cartPanel"><h2>🛒 Your Cart</h2><div id="cartlines"></div><div class="totalrow"><span>Subtotal</span><strong id="subtotal">₱0.00</strong></div><div class="totalrow"><span>Delivery fee</span><strong id="fee">₱0.00</strong></div><div class="totalrow grand"><span>Total</span><strong id="total">₱0.00</strong></div>
 <h2 style="margin-top:18px">📦 Checkout Details</h2><p class="muted small">Please enter your details so the store can prepare your order.</p><div id="orderSuccess" class="notice" style="display:none; background:#e7f6e9; color:#176b45; padding:15px; border-radius:10px; margin-bottom:15px;">
+  <strong>✓ Order submitted successfully!</strong><br>
+  Thank you for ordering from C &amp; B Daily Needs Store. Please wait for store confirmation.
+</div>
+
+<form id="orderform"> class="notice" style="display:none; background:#e7f6e9; color:#176b45; padding:15px; border-radius:10px; margin-bottom:15px;">
 <form id="orderform">
   <strong>✓ Order submitted successfully!</strong><br>
   Thank you for ordering from C &amp; B Daily Needs Store. Please wait for store confirmation.
@@ -51,7 +56,11 @@ function drawProducts(){
     `).join('')
     : '<div class="empty">No matching products. Try another search.</div>';
 }
-cart[id]=Math.max(0,(cart[id]||0)+d);document.getElementById('q'+id).textContent=cart[id];drawCart()}
+function change(id,d){
+  cart[id]=Math.max(0,(cart[id]||0)+d);
+  document.getElementById('q'+id).textContent=cart[id];
+  drawCart();
+}
 function drawCart(){const selected=catalog.filter(p=>cart[p.id]>0);const sub=selected.reduce((s,p)=>s+p.price*cart[p.id],0);const delivery=document.querySelector('input[name="method"]:checked').value==='delivery';document.getElementById('cartlines').innerHTML=selected.length?selected.map(p=>`<div class="cartline"><span>${p.name} × ${cart[p.id]}</span><b>${money(p.price*cart[p.id])}</b></div>`).join(''):'<div class="empty">Your cart is empty. Add items to begin.</div>';document.getElementById('subtotal').textContent=money(sub);document.getElementById('fee').textContent=money(delivery&&sub>0?20:0);document.getElementById('total').textContent=money(sub+(delivery&&sub>0?20:0))}
 document.querySelectorAll('input[name="method"]').forEach(el=>el.addEventListener('change',drawCart));
 document.getElementById('productSearch').addEventListener('input',drawProducts);
