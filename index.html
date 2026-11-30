@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C &amp; B Daily Needs Store</title>
+<style>
+:root{--green:#176b45;--lime:#dff2bc;--cream:#fffaf0;--ink:#203329;--muted:#667568;--line:#e4e9df;--orange:#ffb15e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink)}header{background:linear-gradient(120deg,#145b3c,#238456);color:#fff;padding:24px 16px}header .wrap{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}h1{margin:0;font-size:clamp(1.35rem,4vw,2rem)}.sub{opacity:.9;margin-top:5px}.tag{background:#fff2d5;color:#714516;padding:8px 12px;border-radius:999px;font-weight:700;font-size:.9rem}.wrap{max-width:1080px;margin:auto;padding:18px 16px}.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.tabs button.active{background:var(--green);color:white;border-color:var(--green)}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:18px}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 12px #243b2910}.emoji{font-size:2.25rem;background:#f1f7e9;border-radius:12px;height:74px;display:grid;place-items:center;margin-bottom:9px}.product h3{font-size:1rem;margin:0 0 5px}.price{color:var(--green);font-weight:800;margin-bottom:10px}.counter{display:flex;align-items:center;justify-content:space-between;gap:8px}.counter button{width:34px;height:34px;border:0;border-radius:10px;background:var(--lime);font-weight:900;font-size:1.1rem;cursor:pointer}.counter span{min-width:24px;text-align:center;font-weight:800}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 12px #243b2910}.panel h2{margin:0 0 12px;font-size:1.15rem}.cartline{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.94rem}.muted{color:var(--muted)}.totalrow{display:flex;justify-content:space-between;padding:7px 0}.grand{font-size:1.15rem;font-weight:900;border-top:1px solid var(--line);margin-top:7px;padding-top:10px}.formrow{margin:11px 0}.formrow label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px}.formrow input,.formrow textarea{width:100%;border:1px solid #d9e1d6;border-radius:10px;padding:10px;font:inherit;background:#fff}.formrow textarea{resize:vertical;min-height:65px}.choice{display:flex;gap:8px}.choice label{flex:1;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer}.choice label:has(input:checked){border-color:var(--green);background:#f2f8ed}.checkout{width:100%;border:0;background:var(--green);color:white;border-radius:12px;padding:13px;font-weight:900;font-size:1rem;cursor:pointer;margin-top:9px}.notice{background:#fff4d9;border-radius:12px;padding:10px;font-size:.83rem;color:#78511b;margin-top:10px}.section{display:none}.section.active{display:block}.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.order h3{margin:0 0 4px}.small{font-size:.85rem}.expense-row{display:flex;gap:8px}.expense-row input{min-width:0;flex:1}.expense-row button{border:0;border-radius:10px;background:#edf5e4;padding:9px 12px;cursor:pointer}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:#f2f8ed;border-radius:12px;padding:12px}.stat strong{display:block;font-size:1.2rem}.stat span{font-size:.78rem;color:var(--muted)}.empty{padding:16px;color:var(--muted);text-align:center}.footer{color:var(--muted);text-align:center;font-size:.8rem;padding:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.header-right{display:none}.statgrid{grid-template-columns:1fr 1fr}}
+
+/* Friendly, touch-first layout for phones and Windows computers */
+html{scroll-behavior:smooth}body{line-height:1.45}button,input,textarea{font:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f3a847;outline-offset:2px}.tabs{position:sticky;top:0;z-index:5;background:var(--cream);padding:8px 0}.tabs button{min-height:44px;flex:1}.searchbar{width:100%;padding:12px 14px;border:1px solid #d9e1d6;border-radius:12px;margin:0 0 14px;background:#fff;font:inherit}.product{display:flex;flex-direction:column;min-width:0}.product .counter{margin-top:auto;padding-top:8px}.counter button{width:42px;height:42px;font-size:1.35rem}.panel{min-width:0}.choice label{min-height:48px}.formrow input,.formrow textarea{min-height:46px}.checkout{min-height:50px}.cartline{align-items:center}.empty{background:#f8faf5;border-radius:10px}.section h2{margin-top:0}.expense-row{flex-wrap:wrap}.expense-row input{min-height:44px}.expense-row button{min-height:44px}@media(max-width:760px){header{padding:20px 14px}.wrap{padding:14px}.layout{grid-template-columns:minmax(0,1fr);gap:14px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:11px}.emoji{height:66px;font-size:2rem}.product h3{font-size:.94rem}.panel{padding:14px}.choice{flex-direction:column}.choice label{width:100%}.statgrid{grid-template-columns:1fr 1fr}.tabs button{font-size:.9rem;padding:9px 7px}.expense-row input{flex-basis:100%}.expense-row button{width:100%}.footer{padding-bottom:30px}}
+@media(max-width:360px){.products{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap"><div><h1>🛒 C &amp; B Daily Needs Store</h1><div class="sub">Everyday essentials, right at your fingertips.</div></div><div class="header-right tag">Delivery ₱20 · Pickup FREE</div></div></header>
+<main class="wrap"><div class="tabs"><button class="active" onclick="showTab('shop',this)">Shop &amp; Checkout</button><button onclick="showTab('records',this)">Orders &amp; Expenses</button></div>
+<section id="shop" class="section active"><div class="layout"><div><h2>🛍️ Choose your items</h2><input id="productSearch" class="searchbar" type="search" placeholder="Search products..." aria-label="Search products"><div id="products" class="products"></div></div>
+<div class="panel" id="cartPanel"><h2>🛒 Your Cart</h2><div id="cartlines"></div><div class="totalrow"><span>Subtotal</span><strong id="subtotal">₱0.00</strong></div><div class="totalrow"><span>Delivery fee</span><strong id="fee">₱0.00</strong></div><div class="totalrow grand"><span>Total</span><strong id="total">₱0.00</strong></div>
+<h2 style="margin-top:18px">📦 Checkout Details</h2><p class="muted small">Please enter your details so the store can prepare your order.</p><form id="orderform"><div class="formrow"><label for="customer">Your name *</label><input id="customer" required placeholder="Your name"></div><div class="formrow"><label>Delivery method</label><div class="choice"><label><input type="radio" name="method" value="pickup" checked> Pickup (Free)</label><label><input type="radio" name="method" value="delivery"> Delivery (+₱20)</label></div></div><div class="formrow"><label for="location">Delivery address / Pickup location *</label><input id="location" required placeholder="Barangay, street, house no."></div><div class="formrow"><label for="notes">Notes</label><textarea id="notes" placeholder="Optional notes or special instructions"></textarea></div><button class="checkout" type="submit">Place My Order</button></form><div class="notice">Demo note: orders are saved only in this browser on this device. Remote store-owner notifications and online shared order records are not connected yet.</div></div></div></section>
+<section id="records" class="section"><div class="panel"><h2>Order &amp; Expense Records</h2><div class="statgrid"><div class="stat"><strong id="salesStat">₱0</strong><span>Orders Total</span></div><div class="stat"><strong id="expenseStat">₱0</strong><span>Recorded Expenses</span></div><div class="stat"><strong id="netStat">₱0</strong><span>Orders Total − Expenses</span></div></div><h3>Record an expense</h3><div class="expense-row"><input id="expName" placeholder="Expense description (e.g. stock purchase)"><input id="expAmount" type="number" min="0" step="0.01" placeholder="Amount ₱"><button onclick="addExpense()">Add</button></div><h3 style="margin-top:18px">Orders</h3><div id="orders"></div><h3>Expenses</h3><div id="expenses"></div><button class="checkout" style="background:#9c4233" onclick="clearLocalRecords()">Clear saved demo records</button><p class="muted small">Records are stored locally in this browser only. Clearing removes this device's saved demo orders and expenses.</p></div></section>
+<div class="footer">C &amp; B Daily Needs Store · Sample storefront prototype</div></main>
+<script>
+// Edit the product names, prices, and emojis in this list to customize your store.
+const catalog=[{id:1,name:'Coca-Cola 320ml',price:20,emoji:'🥤'},{id:2,name:'Piattos Chips',price:15,emoji:'🍟'},{id:3,name:'Pancit Canton',price:15,emoji:'🍜'},{id:4,name:'Instant Noodles',price:18,emoji:'🍝'},{id:5,name:'Bottled Water',price:15,emoji:'💧'},{id:6,name:'Biscuits',price:10,emoji:'🍪'},{id:7,name:'Coffee Sachet',price:8,emoji:'☕'},{id:8,name:'Canned Sardines',price:25,emoji:'🥫'}];
+const cart={};const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});const getOrders=()=>JSON.parse(localStorage.getItem('cb_orders')||'[]');const getExpenses=()=>JSON.parse(localStorage.getItem('cb_expenses')||'[]');
+function drawProducts(){const term=(document.getElementById('productSearch')?.value||'').trim().toLowerCase();const visible=catalog.filter(p=>p.name.toLowerCase().includes(term));document.getElementById('products').innerHTML=visible.length?visible.map(p=>`<div class="product"><div class="emoji">${p.emoji}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div><div class="counter"><button aria-label="Decrease ${p.name}" onclick="change(${p.id},-1)">−</button><span id="q${p.id}">${cart[p.id]||0}</span><button aria-label="Increase ${p.name}" onclick="change(${p.id},1)">+</button></div></div>`).join(''):'<div class="empty">No matching products. Try another search.</div>'}
+function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);document.getElementById('q'+id).textContent=cart[id];drawCart()}
+function drawCart(){const selected=catalog.filter(p=>cart[p.id]>0);const sub=selected.reduce((s,p)=>s+p.price*cart[p.id],0);const delivery=document.querySelector('input[name="method"]:checked').value==='delivery';document.getElementById('cartlines').innerHTML=selected.length?selected.map(p=>`<div class="cartline"><span>${p.name} × ${cart[p.id]}</span><b>${money(p.price*cart[p.id])}</b></div>`).join(''):'<div class="empty">Your cart is empty. Add items to begin.</div>';document.getElementById('subtotal').textContent=money(sub);document.getElementById('fee').textContent=money(delivery&&sub>0?20:0);document.getElementById('total').textContent=money(sub+(delivery&&sub>0?20:0))}
+document.querySelectorAll('input[name="method"]').forEach(el=>el.addEventListener('change',drawCart));
+document.getElementById('productSearch').addEventListener('input',drawProducts);
+
+document.getElementById('orderform').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  const items = catalog
+    .filter(p => cart[p.id] > 0)
+    .map(p => ({
+      name: p.name,
+      price: p.price,
+      qty: cart[p.id],
+      line: p.price * cart[p.id]
+    }));
+
+  if (!items.length) {
+    alert('Please add at least one item to your cart.');
+    return;
+  }
+
+  const delivery =
+    document.querySelector('input[name="method"]:checked').value === 'delivery';
+
+  const subtotal = items.reduce((s, i) => s + i.line, 0);
+
+  const order = {
+    id: Date.now(),
+    date: new Date().toLocaleString(),
+    name: document.getElementById('customer').value.trim(),
+    method: delivery ? 'Delivery' : 'Pickup',
+    location: document.getElementById('location').value.trim(),
+    notes: document.getElementById('notes').value.trim(),
+    items,
+    subtotal,
+    fee: delivery ? 20 : 0,
+    total: subtotal + (delivery ? 20 : 0)
+  };
+
+  if (!order.name || !order.location) {
+    alert('Please enter your name and address.');
+    return;
+  }
+
+  const webAppUrl = 'https://script.google.com/macros/s/AKfycbxgRpSy8Zbu2mVsrHSf1b82Fr_uhSn9UBi2NPPwa8QPfs3f69as95ox3WpI1iBwfKiN/exec';
+
+  try {
+    await fetch(webAppUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'text/plain;charset=utf-8'
+      },
+      body: JSON.stringify(order)
+    });
+
+    const orders = getOrders();
+    orders.unshift(order);
+    localStorage.setItem('cb_orders', JSON.stringify(orders));
+
+    alert('Your order has been submitted! Please wait for store confirmation.');
+
+    catalog.forEach(p => cart[p.id] = 0);
+    document.getElementById('orderform').reset();
+    drawProducts();
+    drawCart();
+    renderRecords();
+
+  } catch (error) {
+    alert('Unable to submit your order. Please try again.');
+    console.error(error);
+  }
+});
+function showTab(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(id==='records')renderRecords()}
+function renderRecords(){const orders=getOrders(),expenses=getExpenses(),sales=orders.reduce((s,o)=>s+o.total,0),exp=expenses.reduce((s,x)=>s+x.amount,0);document.getElementById('salesStat').textContent=money(sales);document.getElementById('expenseStat').textContent=money(exp);document.getElementById('netStat').textContent=money(sales-exp);document.getElementById('orders').innerHTML=orders.length?orders.map(o=>`<div class="order"><h3>Order #${String(o.id).slice(-6)} · ${money(o.total)}</h3><div class="muted small">${o.date}</div><p><b>${o.name}</b> · ${o.method}<br>${o.location}</p>${o.items.map(i=>`${i.name} × ${i.qty} — ${money(i.line)}`).join('<br>')}<p>Subtotal ${money(o.subtotal)} · Fee ${money(o.fee)}<br><b>Total ${money(o.total)}</b></p>${o.notes?`<i>Notes: ${o.notes}</i>`:''}</div>`).join(''):'<div class="empty">No orders yet.</div>';document.getElementById('expenses').innerHTML=expenses.length?expenses.map((x,i)=>`<div class="cartline"><span>${x.name}</span><b>${money(x.amount)}</b></div>`).join(''):'<div class="empty">No expenses recorded.</div>'}
+function addExpense(){const name=document.getElementById('expName').value.trim(),amount=Number(document.getElementById('expAmount').value);if(!name||!amount||amount<0){alert('Enter a description and amount.');return;}const exp=getExpenses();exp.unshift({name,amount,date:new Date().toLocaleString()});localStorage.setItem('cb_expenses',JSON.stringify(exp));document.getElementById('expName').value='';document.getElementById('expAmount').value='';renderRecords()}
+function clearLocalRecords(){if(confirm('Clear all demo orders and expenses saved in this browser?')){localStorage.removeItem('cb_orders');localStorage.removeItem('cb_expenses');renderRecords()}}
+drawProducts();drawCart();renderRecords();
+</script></body></html>
